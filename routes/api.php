@@ -20,7 +20,7 @@ Route::prefix('v1')->group(function () {
         ]);
     });
 
-    Route::middleware('auth:sanctum')->group(function () {
+    Route::middleware(['auth:sanctum', 'idempotency'])->group(function () {
         Route::apiResource('plans', PlanController::class)->only(['index', 'store', 'show']);
         Route::apiResource('customers', CustomerController::class)->only(['index', 'store', 'show']);
         Route::apiResource('subscriptions', SubscriptionController::class)->only(['index', 'store', 'show']);
