@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\PlanInterval;
 use App\Models\Plan;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -18,7 +19,10 @@ class PlanFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'name' => fake()->words(2, true),
+            'amount_cents' => fake()->randomElement([2990, 4990, 9990]),
+            'interval' => PlanInterval::Monthly,
+            'active' => true,
         ];
     }
 }

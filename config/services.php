@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'webhook' => [
+        'secret' => env('WEBHOOK_SECRET', 'whsec_local_dev_secret_key'),
+    ],
+
 ];
