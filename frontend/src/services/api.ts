@@ -77,7 +77,8 @@ async function request<T>(
     window.dispatchEvent(new Event('auth:unauthorized'));
   }
 
-  const json = await response.json();
+  const text = await response.text();
+  const json = text ? JSON.parse(text) : {};
 
   if (!response.ok) {
     const firstError = json?.errors

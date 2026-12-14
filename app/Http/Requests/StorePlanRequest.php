@@ -25,7 +25,7 @@ class StorePlanRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'max:120'],
+            'name' => ['required', 'string', 'max:120', 'unique:plans,name'],
             'amount_cents' => ['required', 'integer', 'min:100'],
             'interval' => ['required', Rule::enum(PlanInterval::class)],
             'active' => ['sometimes', 'boolean'],
